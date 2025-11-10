@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Dark Forest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Dark Forest</h1>
+        <div class="button-container">
+            <button id="enter-btn" class="audio-button enter-button">Enter</button>
+        </div>
+        <div class="status" id="status">Click Enter to begin</div>
+        
+        <!-- Playback Controller -->
+        <div class="controller" id="controller" style="display: none;">
+            <button id="play-pause-btn" class="control-button">⏸️ Pause</button>
+            <button id="restart-btn" class="control-button">🔄 Restart</button>
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="track1" src="audio/track1.mp3"></audio>
+    <audio id="track2" src="audio/track2.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

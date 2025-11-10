@@ -1,0 +1,364 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    /* Multi-layer night sky gradient */
+    background: linear-gradient(to bottom, 
+        #0d0221 0%,
+        #1a0a2e 15%,
+        #2d1b4e 35%,
+        #3d2463 55%,
+        #2a1a4a 75%,
+        #1f1534 90%,
+        #120b1f 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Ground fog/mist layer */
+body::before {
+    content: '';
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35%;
+    background: linear-gradient(to bottom, 
+        transparent 0%, 
+        rgba(10, 4, 21, 0.3) 40%,
+        rgba(10, 4, 21, 0.7) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Tree silhouettes layer */
+body::after {
+    content: '';
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 400px;
+    background-image: 
+        /* Far left trees (background layer - shorter) */
+        radial-gradient(ellipse 25px 120px at 3% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 30px 140px at 8% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 20px 100px at 12% 100%, #000 50%, transparent 50%),
+        
+        /* Left section (mid-background) */
+        radial-gradient(ellipse 40px 180px at 18% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 50px 200px at 22% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 35px 160px at 27% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 45px 190px at 31% 100%, #000 50%, transparent 50%),
+        
+        /* Center-left (foreground) */
+        radial-gradient(ellipse 60px 240px at 36% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 55px 220px at 40% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 70px 260px at 44% 100%, #000 50%, transparent 50%),
+        
+        /* Center (tall foreground trees) */
+        radial-gradient(ellipse 65px 250px at 48% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 75px 280px at 52% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 60px 230px at 56% 100%, #000 50%, transparent 50%),
+        
+        /* Center-right (foreground) */
+        radial-gradient(ellipse 70px 255px at 60% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 55px 215px at 64% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 65px 245px at 68% 100%, #000 50%, transparent 50%),
+        
+        /* Right section (mid-background) */
+        radial-gradient(ellipse 45px 185px at 72% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 50px 195px at 76% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 40px 175px at 80% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 35px 165px at 84% 100%, #000 50%, transparent 50%),
+        
+        /* Far right trees (background layer - shorter) */
+        radial-gradient(ellipse 30px 145px at 88% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 25px 125px at 92% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 28px 135px at 96% 100%, #000 50%, transparent 50%),
+        
+        /* Additional scattered small trees for depth */
+        radial-gradient(ellipse 20px 95px at 15% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 22px 105px at 33% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 18px 90px at 58% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 24px 110px at 70% 100%, #000 50%, transparent 50%),
+        radial-gradient(ellipse 19px 92px at 85% 100%, #000 50%, transparent 50%);
+    background-repeat: no-repeat;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.container {
+    background: rgba(15, 8, 25, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8),
+                0 0 60px rgba(139, 69, 19, 0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+    border: 2px solid rgba(139, 69, 19, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+h1 {
+    color: #ff9a3c;
+    margin-bottom: 30px;
+    font-size: 2em;
+    text-shadow: 0 0 20px rgba(255, 154, 60, 0.6),
+                 0 0 40px rgba(255, 154, 60, 0.4);
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.audio-button {
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #1f4d2e 0%, #2d6b3f 100%);
+    border: 2px solid #ff9a3c;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    min-height: 50px;
+}
+
+.enter-button {
+    padding: 20px 60px;
+    font-size: 1.4em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.audio-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 154, 60, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-color: #ffb366;
+    background: linear-gradient(135deg, #26603d 0%, #357a4f 100%);
+}
+
+.audio-button:active {
+    transform: translateY(-1px);
+}
+
+.audio-button.playing {
+    background: linear-gradient(135deg, #cc5500 0%, #ff6600 100%);
+    border-color: #ff9a3c;
+    box-shadow: 0 6px 25px rgba(255, 102, 0, 0.7),
+                0 0 30px rgba(255, 154, 60, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 6px 25px rgba(255, 102, 0, 0.7),
+                    0 0 30px rgba(255, 154, 60, 0.5),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    50% {
+        box-shadow: 0 6px 25px rgba(255, 102, 0, 0.9),
+                    0 0 40px rgba(255, 154, 60, 0.7),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+}
+
+.status {
+    color: #d4d4d4;
+    font-size: 0.9em;
+    font-style: italic;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.controller {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(139, 69, 19, 0.4);
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.control-button {
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #4a1e6b 0%, #6b2e99 100%);
+    border: 2px solid #9d4edd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    min-height: 45px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.control-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(157, 78, 221, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-color: #b565ff;
+    background: linear-gradient(135deg, #5a2880 0%, #7d3bb3 100%);
+}
+
+.control-button:active {
+    transform: translateY(-1px);
+}
+
+/* Mobile Responsive Styles */
+@media screen and (max-width: 768px) {
+    body::after {
+        height: 300px;
+    }
+    
+    .container {
+        padding: 30px 20px;
+        width: 95%;
+        max-width: 100%;
+    }
+    
+    h1 {
+        font-size: 1.6em;
+        margin-bottom: 25px;
+    }
+    
+    .audio-button {
+        padding: 14px 25px;
+        font-size: 1em;
+        min-height: 48px;
+    }
+    
+    .control-button {
+        padding: 12px 20px;
+        font-size: 0.95em;
+        min-width: 110px;
+    }
+    
+    .status {
+        font-size: 0.85em;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    body::after {
+        height: 250px;
+    }
+    
+    .container {
+        padding: 25px 15px;
+        width: 95%;
+    }
+    
+    h1 {
+        font-size: 1.4em;
+        margin-bottom: 20px;
+    }
+    
+    .button-container {
+        gap: 12px;
+    }
+    
+    .audio-button {
+        padding: 12px 20px;
+        font-size: 0.95em;
+        min-height: 46px;
+    }
+    
+    .controller {
+        gap: 8px;
+        margin-top: 15px;
+        padding-top: 15px;
+    }
+    
+    .control-button {
+        padding: 10px 15px;
+        font-size: 0.9em;
+        min-width: 100px;
+        min-height: 42px;
+        flex: 1;
+    }
+    
+    .status {
+        font-size: 0.8em;
+    }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 360px) {
+    body::after {
+        height: 200px;
+    }
+    
+    .container {
+        padding: 20px 12px;
+    }
+    
+    h1 {
+        font-size: 1.3em;
+    }
+    
+    .audio-button {
+        font-size: 0.9em;
+        padding: 10px 15px;
+    }
+    
+    .control-button {
+        font-size: 0.85em;
+        padding: 8px 12px;
+        min-width: 90px;
+    }
+}
+
+/* Landscape mobile orientation */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding: 20px 0;
+    }
+    
+    body::after {
+        height: 200px;
+    }
+    
+    .container {
+        margin: 20px auto;
+    }
+    
+    h1 {
+        font-size: 1.3em;
+        margin-bottom: 15px;
+    }
+    
+    .button-container {
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .controller {
+        margin-top: 15px;
+        padding-top: 15px;
+    }
+}
